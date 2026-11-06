@@ -7,9 +7,13 @@ function App() {
 
     const response = await fetch(url);
     const data = await response.json();
-    console.log("포토");
-    setPhotos(data.response.body.items.item);
-    console.log(data.response.body.items);
+    const items = data?.response?.body?.items?.item;
+    if (!items) {
+      console.error("API 오류 응답:", data);
+      alert("사진을 불러오지 못했습니다. 콘솔을 확인하세요.");
+      return;
+    }
+    setPhotos(items);
   }
 
   return (
